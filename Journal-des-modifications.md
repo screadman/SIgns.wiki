@@ -133,3 +133,24 @@ asl-app/
 - Dossier `asl-app/` disponible sur la branche principale du depot
 
 **Lien :** [github.com/screadman/SIgns/tree/main](https://github.com/screadman/SIgns/tree/main)
+
+---
+
+## 2026-06-27 | Branche `Rayann` | Rayann Sagnon
+
+### Tabs vides et theme bottom navigation
+
+**Commit :** `eed34d0` (`feat: tabs vides et theme bottom navigation`)
+
+**Modifications :**
+- `index.tsx` remplace par `home.tsx` dans `(tabs)/`
+- Ecrans tabs vides : home, learn, practice, profile
+- Theme applique sur la bottom nav (couleurs, labels, icones filled/outline)
+- Redirect racine vers `/(tabs)/home`
+- Deps ajoutees : `babel-preset-expo`, `react-native-worklets`
+
+**Verification :**
+- Bundle Metro Android/iOS : OK
+- `npx tsc --noEmit` : OK
+
+**Push :** `origin/Rayann` puis fusion fast-forward vers `origin/main`
