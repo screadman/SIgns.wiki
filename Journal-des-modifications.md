@@ -95,7 +95,13 @@ asl-app/
 
 - `npx tsc --noEmit` : OK
 
-**Statut :** Fichiers presents localement sur la branche `Rayann`, non commites, non pushes.
+**Statut :** Commit `ba29bf2` pousse sur `origin/Rayann`.
+
+**Push :**
+- Branche : `Rayann`
+- Remote : `https://github.com/screadman/SIgns.git`
+- Commit : `ba29bf2` (`feat: initialisation projet Expo`)
+- 28 fichiers, dossier `asl-app/`
 
 ---
 
