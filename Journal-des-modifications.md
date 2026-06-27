@@ -1,0 +1,109 @@
+# Journal des modifications
+
+Historique chronologique de toutes les modifications du projet SIgns.
+
+---
+
+## 2026-06-27 | Branche `Rayann` | Rayann Sagnon
+
+### Creation de la branche de travail
+
+**Contexte :** Mise en place du workflow avant tout push sur `main`.
+
+**Actions :**
+- Creation de la branche `Rayann` a partir de `main` (commit `15932ed`)
+- Aucun push du depot principal pour l'instant
+
+---
+
+## 2026-06-27 | Branche `Rayann` | Rayann Sagnon
+
+### Initialisation du projet Expo (`asl-app/`)
+
+**Contexte :** Semaine 1 du plan de developpement. Fondations techniques de l'application mobile.
+
+**Commandes executees :**
+
+```bash
+npx create-expo-app@latest asl-app --template blank-typescript
+npx expo install expo-router expo-font expo-status-bar react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated @expo/vector-icons
+npm install nativewind --legacy-peer-deps
+npm install --save-dev tailwindcss@^3.4.17 --legacy-peer-deps
+```
+
+**Structure creee :**
+
+```
+asl-app/
+├── app/
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   ├── (auth)/
+│   │   ├── _layout.tsx
+│   │   ├── login.tsx
+│   │   └── signup.tsx
+│   └── (tabs)/
+│       ├── _layout.tsx
+│       ├── index.tsx
+│       ├── learn.tsx
+│       ├── practice.tsx
+│       └── profile.tsx
+├── constants/
+│   └── theme.ts
+├── global.css
+├── tailwind.config.js
+├── babel.config.js
+├── metro.config.js
+└── nativewind-env.d.ts
+```
+
+**Configuration :**
+
+| Fichier | Role |
+|---------|------|
+| `app.json` | Scheme `asl-app`, plugins Expo Router, typed routes |
+| `package.json` | Entry point `expo-router/entry` |
+| `tailwind.config.js` | Preset NativeWind, couleurs du theme |
+| `constants/theme.ts` | Couleurs, fontSize, spacing, borderRadius |
+| `babel.config.js` | Preset NativeWind |
+| `metro.config.js` | Integration global.css |
+
+**Ecrans placeholder :**
+
+| Route | Onglet / ecran |
+|-------|----------------|
+| `/(tabs)/` | Accueil |
+| `/(tabs)/learn` | Apprendre |
+| `/(tabs)/practice` | Pratiquer |
+| `/(tabs)/profile` | Profil |
+| `/(auth)/login` | Connexion |
+| `/(auth)/signup` | Inscription |
+
+**Theme (`constants/theme.ts`) :**
+
+- Couleur primaire : `#7C3AED` (violet)
+- Secondaire : `#3B82F6` (bleu)
+- Accent / streak / success / error definis
+- Echelles spacing et fontSize pour usage cohérent
+
+**Fichiers supprimes (template Expo par defaut) :**
+
+- `App.tsx`
+- `index.ts`
+
+**Verification :**
+
+- `npx tsc --noEmit` : OK
+
+**Statut :** Fichiers presents localement sur la branche `Rayann`, non commites, non pushes.
+
+---
+
+## 2026-06-27 | Wiki | Rayann Sagnon
+
+### Mise en place de la documentation wiki
+
+**Actions :**
+- Clone local de `https://github.com/screadman/SIgns.wiki.git`
+- Creation des pages : Home, Workflow de developpement, Journal des modifications
+- Ajout de la sidebar wiki (`_Sidebar.md`)
