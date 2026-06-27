@@ -113,3 +113,23 @@ asl-app/
 - Clone local de `https://github.com/screadman/SIgns.wiki.git`
 - Creation des pages : Home, Workflow de developpement, Journal des modifications
 - Ajout de la sidebar wiki (`_Sidebar.md`)
+
+---
+
+## 2026-06-27 | Branche `main` | Rayann Sagnon
+
+### Fusion de `Rayann` vers `main`
+
+**Contexte :** Integration du travail de la semaine 1 dans la branche stable.
+
+**Actions :**
+- `git checkout main`
+- `git pull origin main` (deja a jour)
+- Fast-forward `main` vers `ba29bf2` (commit `feat: initialisation projet Expo`)
+- `git push origin main`
+
+**Resultat :**
+- `main` et `Rayann` pointent tous deux sur `ba29bf2`
+- Dossier `asl-app/` disponible sur la branche principale du depot
+
+**Lien :** [github.com/screadman/SIgns/tree/main](https://github.com/screadman/SIgns/tree/main)
