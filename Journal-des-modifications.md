@@ -161,12 +161,12 @@ asl-app/
 
 ### Passage a 3 onglets
 
-**Contexte :** Simplification de la navigation. L onglet Pratiquer est retire ; le quiz restera accessible depuis Apprendre plus tard.
+**Contexte :** Simplification de la navigation a trois onglets.
 
 **Commit :** `693a7e7` (`refactor: passer a 3 onglets Accueil Apprendre Profil`)
 
 **Modifications :**
-- Bottom nav : Accueil, Apprendre, Profil uniquement
+- Bottom nav : Accueil, Apprendre, Profil
 - Suppression de `app/(tabs)/practice.tsx`
 - Mise a jour de `app/(tabs)/_layout.tsx`
 
@@ -176,30 +176,22 @@ asl-app/
 
 ## 2026-07-19 | Branche `Rayann` | Rayann Sagnon
 
-### Contenu ASL : images fixes A a M
+### Contenu ASL : images PNG A a M
 
-**Contexte :** Remplacement des GIFs / Supabase Storage par des images PNG locales (pas d auth ni backend pour cette version).
+**Contexte :** Ajout des images PNG locales pour les lettres A a M.
 
-**Source validee :**
+**Source :**
 - Wikimedia Commons, categorie ASL letters
 - Auteur : wpclipart.com
 - Licence : domaine public
-- Lifeprint ecarte (interdit dans une app sans permission)
 
 **Fichiers ajoutes :**
 - `asl-app/assets/asl/letters/a.png` ... `m.png` (13 images)
 - `asl-app/assets/asl/SOURCES.md` (attribution)
 - `asl-app/constants/aslLetters.ts` (mapping + conseils pedagogiques)
-- Ecran Apprendre : grille A-M pour verification visuelle
-
-**Verification :**
-- Attribution documentee dans `SOURCES.md`
+- Ecran Apprendre : grille A-M
 
 **Statut :** Commit `87432bc` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
-
-**Non fait (volontairement) :**
-- Upload Supabase Storage
-- Lettres N-Z (prochaine tranche)
 
 ---
 
@@ -207,7 +199,7 @@ asl-app/
 
 ### Contenu ASL : lettres N-Z et chiffres 0-9
 
-**Contexte :** Completer le jeu d assets locaux pour le MVP (alphabet + chiffres).
+**Contexte :** Completer l alphabet et ajouter les chiffres en images PNG locales.
 
 **Lettres N-Z :**
 - Source : Wikimedia `Sign_language_N.svg` ... `Sign_language_Z.svg` (wpclipart, domaine public)
@@ -223,7 +215,3 @@ asl-app/
 - `SOURCES.md` et page wiki Contenu-ASL mis a jour
 
 **Statut :** Commit `1e7b06a` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
-
-**Non fait (volontairement) :**
-- Upload Supabase Storage
-- Harmonisation visuelle lettres (silhouettes) vs chiffres (croquis Gallaudet)

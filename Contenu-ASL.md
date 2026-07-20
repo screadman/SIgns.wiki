@@ -2,7 +2,7 @@
 
 ## Format
 
-Images fixes (PNG), pas de GIF pour le MVP.
+Images PNG locales.
 
 ## Alphabet A-Z
 
@@ -24,10 +24,6 @@ Images fixes (PNG), pas de GIF pour le MVP.
 | Licence | Domaine public |
 | Stockage | Local : `asl-app/assets/asl/numbers/` |
 | Mapping | `asl-app/constants/aslLetters.ts` (`ASL_NUMBERS`) |
-
-## Refuse
-
-**Lifeprint.com** : usage en app interdit sans permission ecrite.
 
 ## Attribution
 
