@@ -171,3 +171,27 @@ asl-app/
 - Mise a jour de `app/(tabs)/_layout.tsx`
 
 **Push :** `origin/Rayann` puis fusion fast-forward vers `origin/main`
+
+---
+
+## 2026-07-19 | Branche `Rayann` | Rayann Sagnon
+
+### Contenu ASL : images fixes A a M
+
+**Contexte :** Remplacement des GIFs / Supabase Storage par des images PNG locales (pas d auth ni backend pour cette version).
+
+**Source validee :**
+- Wikimedia Commons, categorie ASL letters
+- Auteur : wpclipart.com
+- Licence : domaine public
+- Lifeprint ecarte (interdit dans une app sans permission)
+
+**Fichiers ajoutes :**
+- `asl-app/assets/asl/letters/a.png` ... `m.png` (13 images)
+- `asl-app/assets/asl/SOURCES.md` (attribution)
+- `asl-app/constants/aslLetters.ts` (mapping + conseils pedagogiques)
+- Ecran Apprendre : grille A-M pour verification visuelle
+
+**Non fait (volontairement) :**
+- Upload Supabase Storage
+- Lettres N-Z (prochaine tranche)
