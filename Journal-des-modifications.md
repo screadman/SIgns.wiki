@@ -200,3 +200,30 @@ asl-app/
 **Non fait (volontairement) :**
 - Upload Supabase Storage
 - Lettres N-Z (prochaine tranche)
+
+---
+
+## 2026-07-19 | Branche `Rayann` | Rayann Sagnon
+
+### Contenu ASL : lettres N-Z et chiffres 0-9
+
+**Contexte :** Completer le jeu d assets locaux pour le MVP (alphabet + chiffres).
+
+**Lettres N-Z :**
+- Source : Wikimedia `Sign_language_N.svg` ... `Sign_language_Z.svg` (wpclipart, domaine public)
+- Fichiers : `asl-app/assets/asl/letters/n.png` ... `z.png`
+
+**Chiffres 0-9 :**
+- Source : planche `Asl_alphabet_gallaudet.png` (domaine public)
+- Decoupages individuels : `asl-app/assets/asl/numbers/0.png` ... `9.png`
+
+**Code :**
+- `constants/aslLetters.ts` : `ASL_LETTERS` (A-Z) + `ASL_NUMBERS` (0-9)
+- Ecran Apprendre : deux grilles (alphabet puis chiffres)
+- `SOURCES.md` et page wiki Contenu-ASL mis a jour
+
+**Statut :** Commit `1e7b06a` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+**Non fait (volontairement) :**
+- Upload Supabase Storage
+- Harmonisation visuelle lettres (silhouettes) vs chiffres (croquis Gallaudet)

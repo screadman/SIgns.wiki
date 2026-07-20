@@ -4,7 +4,7 @@
 
 Images fixes (PNG), pas de GIF pour le MVP.
 
-## Source actuelle (A a M)
+## Alphabet A-Z
 
 | Element | Detail |
 |---------|--------|
@@ -13,12 +13,22 @@ Images fixes (PNG), pas de GIF pour le MVP.
 | Licence | Domaine public |
 | Catalogue | [Category:ASL letters](https://commons.wikimedia.org/wiki/Category:ASL_letters) |
 | Stockage | Local : `asl-app/assets/asl/letters/` |
-| Mapping | `asl-app/constants/aslLetters.ts` |
+| Mapping | `asl-app/constants/aslLetters.ts` (`ASL_LETTERS`) |
+
+## Chiffres 0-9
+
+| Element | Detail |
+|---------|--------|
+| Origine | Wikimedia Commons |
+| Source | [Asl alphabet gallaudet.png](https://commons.wikimedia.org/wiki/File:Asl_alphabet_gallaudet.png) |
+| Licence | Domaine public |
+| Stockage | Local : `asl-app/assets/asl/numbers/` |
+| Mapping | `asl-app/constants/aslLetters.ts` (`ASL_NUMBERS`) |
 
 ## Refuse
 
 **Lifeprint.com** : usage en app interdit sans permission ecrite.
 
-## Prochaine tranche
+## Attribution
 
-Lettres N a Z, puis chiffres 0 a 9, meme source si possible.
+Voir `asl-app/assets/asl/SOURCES.md`.
