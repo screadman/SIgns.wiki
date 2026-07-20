@@ -192,6 +192,11 @@ asl-app/
 - `asl-app/constants/aslLetters.ts` (mapping + conseils pedagogiques)
 - Ecran Apprendre : grille A-M pour verification visuelle
 
+**Verification :**
+- Attribution documentee dans `SOURCES.md`
+
+**Statut :** Commit `87432bc` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
 **Non fait (volontairement) :**
 - Upload Supabase Storage
 - Lettres N-Z (prochaine tranche)
