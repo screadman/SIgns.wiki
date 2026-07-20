@@ -154,3 +154,20 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Push :** `origin/Rayann` puis fusion fast-forward vers `origin/main`
+
+---
+
+## 2026-07-19 | Branche `Rayann` | Rayann Sagnon
+
+### Passage a 3 onglets
+
+**Contexte :** Simplification de la navigation. L onglet Pratiquer est retire ; le quiz restera accessible depuis Apprendre plus tard.
+
+**Commit :** `693a7e7` (`refactor: passer a 3 onglets Accueil Apprendre Profil`)
+
+**Modifications :**
+- Bottom nav : Accueil, Apprendre, Profil uniquement
+- Suppression de `app/(tabs)/practice.tsx`
+- Mise a jour de `app/(tabs)/_layout.tsx`
+
+**Push :** `origin/Rayann` puis fusion fast-forward vers `origin/main`
