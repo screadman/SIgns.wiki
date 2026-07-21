@@ -215,3 +215,21 @@ asl-app/
 - `SOURCES.md` et page wiki Contenu-ASL mis a jour
 
 **Statut :** Commit `1e7b06a` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+---
+
+## 2026-07-21 | Branche `Rayann` | Rayann Sagnon
+
+### Tokens de design et structure des composants UI
+
+**Contexte :** Preparation des fondations partagees avant le developpement des composants UI.
+
+**Modifications :**
+- Completion de `constants/theme.ts` avec les tokens de couleurs, typographie, espacements, bordures, icones, controles, opacites et ombres
+- Alignement de `tailwind.config.js` sur les tokens du theme
+- Creation de `components/ui/index.ts` comme point d entree des futurs composants partages
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `df53bc1` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
