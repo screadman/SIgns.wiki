@@ -255,3 +255,23 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `89c881b` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+---
+
+## 2026-07-21 | Branche `Rayann` | Rayann Sagnon
+
+### Stockage des lecons terminees et route module
+
+**Contexte :** Preparation des dependances necessaires a la grille de deblocage des lecons.
+
+**Modifications :**
+- Creation de `lib/storage.ts`
+- Ajout de `getCompletedLessons()` avec lecture de la cle `completed_lessons`
+- Validation des donnees stockees et retour d une liste vide si elles sont absentes ou invalides
+- Suppression des identifiants dupliques
+- Creation du squelette de route dynamique `app/module/[id].tsx`
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `c028b67` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
