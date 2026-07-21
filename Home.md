@@ -14,6 +14,7 @@ Documentation interne du projet SIgns. Toute modification du code, de la configu
 |---------|--------------|------|
 | `main` | Steven / Rayann | Branche stable |
 | `Rayann` | Rayann Sagnon | Developpement (Rayann) |
+| `Steven` | Steven ATCHALL | Developpement (Steven) |
 
 ## Stack (MVP)
 
