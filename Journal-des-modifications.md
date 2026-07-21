@@ -301,3 +301,33 @@ asl-app/
 - Navigation et persistance validees sur Expo Web
 
 **Statut :** Commit `465569a` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+---
+
+## 2026-07-21 | Branche `Rayann` | Rayann Sagnon
+
+### Parcours Learn, lecons et quiz interactif
+
+**Contexte :** Finalisation du parcours d apprentissage depuis les modules jusqu aux resultats du quiz, avec integration des ecrans valides dans Figma.
+
+**Modifications :**
+- Creation des composants `ModuleCard`, `ProgressBar`, `SkeletonLoader`, `SignCard` et `LearningBottomNav`
+- Construction de l ecran Learn avec progression AsyncStorage et verrouillage pedagogique du module Numbers
+- Construction de la grille de lecons avec etats termine, disponible et verrouille
+- Construction de l ecran Lesson avec grand signe, description, vies et barre de progression
+- Correction de la fleche Lesson pour revenir directement a la grille du module
+- Creation de `lib/quiz.ts` avec generation de trois questions par lecon
+- Quiz centre uniquement sur le signe appris, avec trois distracteurs du meme module
+- Alternance entre image vers libelle et libelle vers image
+- Creation de l ecran Results avec score, XP, etoiles animees, Replay et Continue
+- Calcul des etoiles : 3 sur 3 donne 3 etoiles, 2 sur 3 donne 2 etoiles, sinon 1 etoile
+- Sauvegarde des lecons terminees et cumul des etoiles dans AsyncStorage
+- Suppression des em dashes dans le contenu du projet
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+- Diagnostics de lint : OK
+- Parcours Learn vers Module vers Lesson vers Quiz vers Results valide sur Expo Web
+- Navigation Replay, Continue et retour vers la grille validee
+
+**Statut :** Commits jusqu a `52f3868` pousses sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
