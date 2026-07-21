@@ -233,3 +233,25 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `df53bc1` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+---
+
+## 2026-07-21 | Branche `Rayann` | Rayann Sagnon
+
+### Infrastructure fonctionnelle de l onboarding
+
+**Contexte :** Mise en place de la logique de l onboarding avant integration du design final.
+
+**Modifications :**
+- Installation de `@react-native-async-storage/async-storage`
+- Creation des composants `OnboardingSlide` et `OnboardingDots`
+- Creation de la route `app/onboarding.tsx` avec trois contenus provisoires
+- Transition horizontale animee avec fondu, translation et mise a l echelle
+- Enregistrement du premier passage avec la cle `onboarding_seen`
+- Redirection vers l onboarding uniquement au premier lancement
+- Boutons provisoires `Passer`, `Suivant` et `Commencer`
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `89c881b` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
