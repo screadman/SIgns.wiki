@@ -275,3 +275,29 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `c028b67` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+---
+
+## 2026-07-21 | Branche `Rayann` | Rayann Sagnon
+
+### Integration du design Figma de l onboarding
+
+**Contexte :** Remplacement du contenu provisoire par les trois ecrans valides dans Figma.
+
+**Modifications :**
+- Integration des frames `onboarding-welcome`, `onboarding-features` et `onboarding-start`
+- Ajout local des illustrations Figma dans `assets/onboarding/`
+- Installation et chargement des polices Inter et Outfit
+- Alignement de la palette globale sur l indigo et le corail du design
+- Passage des libelles visibles et conseils ASL en anglais
+- Creation du composant reutilisable `PrimaryButton`
+- Animation des illustrations, du badge final, des cartes et des points de progression
+- Adaptation responsive avec respect des zones sures iOS et Android
+- Conservation de la logique `onboarding_seen` et du passage vers l accueil
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+- Rendu controle a 390 x 844
+- Navigation et persistance validees sur Expo Web
+
+**Statut :** Commit `465569a` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
