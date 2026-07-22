@@ -393,19 +393,3 @@ asl-app/
 - Navigation Home / Learn / Profile validee avec la pillule
 
 **Statut :** Commit `eeaed91` pousse sur `origin/Rayann`, fusion avec Steven, puis `77b3f75` pousse sur `origin/main` et `origin/Rayann`.
-
----
-
-## Ecarts identifies (a trancher en equipe, pas encore corriges)
-
-### Dossier `app/(auth)/` present alors que le MVP ne prevoit aucune authentification
-
-Cree des l'initialisation du projet (27 juin, Semaine 1) comme ecrans placeholder (`login.tsx`, `signup.tsx`). Le document de projet dit explicitement *"Aucune authentification pour le MVP"*. A decider : supprimer le dossier, ou documenter l'intention si l'auth est prevue pour une version post-MVP.
-
-### README.md du depot decrit une stack differente du projet reel
-
-Le README racine mentionne React Navigation, Zustand, un backend Node.js et PostgreSQL. Le code reel (confirme par le journal ci-dessus et `package.json`) utilise Expo Router, NativeWind, AsyncStorage, et n'a aucun backend pour le MVP. A mettre a jour.
-
-### Quiz a trois questions, pas cinq. Plan de projet perime sur ce point
-
-`lib/quiz.ts` genere trois questions par lecon depuis le 21 juillet (`89c881b`/`52f3868`), avec calcul d'etoiles associe (3/3 → 3 etoiles, 2/3 → 2 etoiles, sinon 1 etoile). Le document de projet original specifie cinq questions et un systeme de vies separe. Choix assume de Rayann, pas un bug. A refleter dans une prochaine revision du document de projet plutot qu'a corriger dans le code.
