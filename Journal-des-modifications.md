@@ -331,3 +331,55 @@ asl-app/
 - Navigation Replay, Continue et retour vers la grille validee
 
 **Statut :** Commits jusqu a `52f3868` pousses sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+
+## 2026-07-22 | Branche `Steven` | Steven Atchall
+
+### Animation de transition module vers lecon et quiz
+
+**Contexte :** Semaine 4 du plan de developpement. Le `Stack` racine ne declarait explicitement que `index`, `onboarding`, `(auth)` et `(tabs)`, laissant les routes `module/[id]`, `lesson/[id]` et `quiz/*` sur l'animation par defaut d'Expo Router, incoherente entre iOS et Android.
+
+**Modifications :**
+- Ajout de `Stack.Screen` explicites dans `app/_layout.tsx` pour `module/[id]`, `lesson/[id]` et `quiz/[lessonId]` avec `animation: 'slide_from_right'`
+- Ajout de `Stack.Screen` pour `quiz/results` avec `animation: 'slide_from_bottom'` (effet modal de resultats)
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** En attente de commit et push sur `origin/Steven`.
+
+---
+
+## 2026-07-22 | Branche `Steven` | Steven Atchall
+
+### Composants Card et TextInput reutilisables
+
+**Contexte :** Semaine 2 du plan de developpement. Audit du code existant confirmant que `PrimaryButton`, `ProgressBar` et `SkeletonLoader` etaient deja construits, mais `Card` et `TextInput` manquants dans `components/ui/`.
+
+**Modifications :**
+- Creation de `components/ui/Card.tsx` : props `padding` (none/sm/md/lg), `shadow` (none/sm/md/lg), `bordered` (bool), pilotees par les tokens de `constants/theme.ts`
+- Creation de `components/ui/TextInput.tsx` : label, icone Ionicons optionnelle, etat focus avec bordure indigo
+- Mise a jour de `components/ui/index.ts` avec les deux nouveaux exports
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Note ouverte :** `TextInput` n'a actuellement aucun usage dans l'app — aucun formulaire prevu au MVP (pas d'authentification, tout est en AsyncStorage). A trancher en equipe : garder le composant en reserve ou le retirer du scope.
+
+**Statut :** En attente de commit et push sur `origin/Steven`.
+
+---
+
+## Ecarts identifies (a trancher en equipe, pas encore corriges)
+
+### Dossier `app/(auth)/` present alors que le MVP ne prevoit aucune authentification
+
+Cree des l'initialisation du projet (27 juin, Semaine 1) comme ecrans placeholder (`login.tsx`, `signup.tsx`). Le document de projet dit explicitement *"Aucune authentification pour le MVP"*. A decider : supprimer le dossier, ou documenter l'intention si l'auth est prevue pour une version post-MVP.
+
+### README.md du depot decrit une stack differente du projet reel
+
+Le README racine mentionne React Navigation, Zustand, un backend Node.js et PostgreSQL. Le code reel (confirme par le journal ci-dessus et `package.json`) utilise Expo Router, NativeWind, AsyncStorage, et n'a aucun backend pour le MVP. A mettre a jour.
+
+### Quiz a trois questions, pas cinq — plan de projet perime sur ce point
+
+`lib/quiz.ts` genere trois questions par lecon depuis le 21 juillet (`89c881b`/`52f3868`), avec calcul d'etoiles associe (3/3 → 3 etoiles, 2/3 → 2 etoiles, sinon 1 etoile). Le document de projet original specifie cinq questions et un systeme de vies separe. Choix assume de Rayann, pas un bug. A refleter dans une prochaine revision du document de projet plutot qu'a corriger dans le code.
