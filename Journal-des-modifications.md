@@ -434,3 +434,24 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `3a08896` pousse sur `origin/Rayann` et `origin/main`.
+
+---
+
+## 2026-07-22 | Branche `Rayann` | Rayann Sagnon
+
+### Icone, splash Figma et polish UI
+
+**Contexte :** Integrer les assets App Icon / Splash du fichier Figma, aligner Expo 57, et ajuster quelques details UI.
+
+**Modifications :**
+- Export Figma de l icone 1024x1024 et du splash, branches dans `app.json` et `expo-splash-screen`
+- Conservation du splash jusqu au chargement des polices dans `app/_layout.tsx`
+- Alignement des dependances sur Expo SDK 57 (`expo-splash-screen@~57.0.5`)
+- Module Alphabet : glyphe `ABC` a la place de l icone croix
+- Nav pillule : hauteur reduite (moins epaisse)
+
+**Verification :**
+- `npx expo install --check` : OK
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `76c2d16` pousse sur `origin/Rayann` et `origin/main`.
