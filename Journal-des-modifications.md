@@ -413,3 +413,24 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `8b6c8f9` pousse sur `origin/Rayann` et `origin/main`.
+
+---
+
+## 2026-07-22 | Branche `Rayann` | Rayann Sagnon
+
+### Niveaux, badges et verrouillage Numbers
+
+**Contexte :** Preparer les APIs pour le Profile (Steven) : niveaux XP, badges deverrouillables, et confirmer le module Numbers.
+
+**Modifications :**
+- Creation de `lib/levels.ts` avec `getLevel(xp)` (seuil cumulatif jusqu au niveau 10)
+- Creation de `constants/badges.ts` avec 6 badges : First Sign, Perfect Score, Alphabet Ace, Number Pro, On Fire, Rising Star
+- Ajout de `checkAndUnlockBadges()` et `getUnlockedBadges()` dans `lib/storage.ts`
+- Appel de `checkAndUnlockBadges()` depuis `app/quiz/results.tsx` apres chaque quiz
+- Helpers `isAlphabetComplete` / `isModuleLocked` dans `constants/learning.ts`
+- Blocage de la navigation vers Numbers tant que l alphabet n est pas termine (Learn + ModuleCard)
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `3a08896` pousse sur `origin/Rayann` et `origin/main`.
