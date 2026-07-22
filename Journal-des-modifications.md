@@ -332,6 +332,7 @@ asl-app/
 
 **Statut :** Commits jusqu a `52f3868` pousses sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
 
+---
 
 ## 2026-07-22 | Branche `Steven` | Steven Atchall
 
@@ -346,7 +347,7 @@ asl-app/
 **Verification :**
 - `npx tsc --noEmit` : OK
 
-**Statut :** En attente de commit et push sur `origin/Steven`.
+**Statut :** Integre dans `08824bc`, puis present sur `origin/main` via `77b3f75`.
 
 ---
 
@@ -364,9 +365,34 @@ asl-app/
 **Verification :**
 - `npx tsc --noEmit` : OK
 
-**Note ouverte :** `TextInput` n'a actuellement aucun usage dans l'app — aucun formulaire prevu au MVP (pas d'authentification, tout est en AsyncStorage). A trancher en equipe : garder le composant en reserve ou le retirer du scope.
+**Note ouverte :** `TextInput` n'a actuellement aucun usage dans l'app. Aucun formulaire prevu au MVP (pas d'authentification, tout est en AsyncStorage). A trancher en equipe : garder le composant en reserve ou le retirer du scope.
 
-**Statut :** En attente de commit et push sur `origin/Steven`.
+**Statut :** Integre dans `08824bc`, puis present sur `origin/main` via `77b3f75`.
+
+---
+
+## 2026-07-22 | Branche `Rayann` | Rayann Sagnon
+
+### Correction onboarding et navigation pillule
+
+**Contexte :** Les dots et le bouton de l onboarding etaient hors ecran, et la barre d onglets classique a ete remplacee par une nav flottante.
+
+**Modifications :**
+- Restructuration de l onboarding avec zone carrousel et barre de controles fixe en bas
+- Affichage permanent des dots avec boutons `Next` et `Get Started`
+- Bouton compact, sans trait de separation au dessus des dots
+- Swipe libre entre les trois slides, y compris retour depuis la derniere
+- Creation de `PillTabBar` : nav pillule navy avec icone active dans un cercle blanc
+- Remplacement de la tab bar Expo et de `LearningBottomNav` par ce composant partage
+- Adaptation des couleurs a la charte SIGNS (`#1E1B4B`, blanc, icones outline)
+- Fusion avec les commits de Steven (`Card`, `TextInput`, animations de Stack)
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+- Controles onboarding visibles sur Expo Web
+- Navigation Home / Learn / Profile validee avec la pillule
+
+**Statut :** Commit `eeaed91` pousse sur `origin/Rayann`, fusion avec Steven, puis `77b3f75` pousse sur `origin/main` et `origin/Rayann`.
 
 ---
 
@@ -380,6 +406,6 @@ Cree des l'initialisation du projet (27 juin, Semaine 1) comme ecrans placeholde
 
 Le README racine mentionne React Navigation, Zustand, un backend Node.js et PostgreSQL. Le code reel (confirme par le journal ci-dessus et `package.json`) utilise Expo Router, NativeWind, AsyncStorage, et n'a aucun backend pour le MVP. A mettre a jour.
 
-### Quiz a trois questions, pas cinq — plan de projet perime sur ce point
+### Quiz a trois questions, pas cinq. Plan de projet perime sur ce point
 
 `lib/quiz.ts` genere trois questions par lecon depuis le 21 juillet (`89c881b`/`52f3868`), avec calcul d'etoiles associe (3/3 → 3 etoiles, 2/3 → 2 etoiles, sinon 1 etoile). Le document de projet original specifie cinq questions et un systeme de vies separe. Choix assume de Rayann, pas un bug. A refleter dans une prochaine revision du document de projet plutot qu'a corriger dans le code.
