@@ -393,3 +393,23 @@ asl-app/
 - Navigation Home / Learn / Profile validee avec la pillule
 
 **Statut :** Commit `eeaed91` pousse sur `origin/Rayann`, fusion avec Steven, puis `77b3f75` pousse sur `origin/main` et `origin/Rayann`.
+
+---
+
+## 2026-07-22 | Branche `Rayann` | Rayann Sagnon
+
+### Finalisation du storage quiz pour le Home
+
+**Contexte :** Completer les APIs AsyncStorage prevues pour Dev 1, afin que Steven puisse construire le header Home et les cartes de reprise.
+
+**Modifications :**
+- Finalisation de `lib/storage.ts` avec `saveQuizResult()`, `getXP()`, `getTotalXP()`, `calculateStreak()` et `getNextLesson()`
+- Persistance de l XP, des etoiles, de la lecon terminee et des dates d activite (streak)
+- Appel de `saveQuizResult()` depuis `app/quiz/results.tsx` apres chaque quiz
+- Deverrouillage automatique de la lecon suivante via la liste des lecons completees
+- Protection anti double sauvegarde avec `resultId`
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `8b6c8f9` pousse sur `origin/Rayann` et `origin/main`.
