@@ -3,7 +3,7 @@
 ## Format
 
 Images PNG locales pour Alphabet et Numbers.
-Conversation et WH Questions: pas de media pour l instant (placeholder dans l app).
+Autres categories Dictionary: placeholders texte (pas d illustrations encore).
 
 ## Alphabet A-Z
 
@@ -33,25 +33,31 @@ Hello, Goodbye, Good morning, Meet you, Nice to meet you!, I'm fine, Excuse me, 
 Media: aucun pour l instant (placeholder).
 Mapping: `asl-app/constants/conversation.ts`
 
-## WH Questions
+## Questions (WH)
 
 What?, Where?, When?, Who?, Why?, How?, What's your name?, How are you?
 
 Mapping: `asl-app/constants/whQuestions.ts`
 
+## Autres categories Dictionary
+
+Emotions, Animals, Food, Body parts, Work, Internet, School, Sports.
+Glosses placeholder dans `asl-app/constants/dictionaryCategories.ts`.
+
 ## Acces libre
 
-Alphabet, Conversation, WH Questions et Numbers sont ouverts (pas de verrou module ni lecon par lecon).
-La pratique est optionnelle (banniere module + modes Practice).
+Toutes les categories Dictionary sont ouvertes.
+Favoris: coeur sur les cartes de signes + onglet Favorites.
+La pratique est optionnelle (banniere module + modes Practice, dont Challenges).
 
 ## Learn vs Practice
 
 | Zone | Role |
 |------|------|
-| Learn | Parcourir les signes librement |
-| Practice | Modes: Quiz, Flashcards, Sign matching, Alphabet matching |
+| Dictionary (onglet learn) | Parcourir / chercher / favoris |
+| Practice | Quiz, Flashcards, matching, Challenges |
 
-Nav: Home / Learn / Practice / Profile (icone Practice: puzzle)
+Nav: Home / Dictionary / Practice / Profile (icone Practice: puzzle)
 
 ## Attribution
 

@@ -518,3 +518,26 @@ asl-app/
 - Changements locaux prets a pousser
 
 **Statut :** Commit `dbef9f1` pousse sur `origin/Rayann` et `origin/main`.
+
+---
+
+## 2026-07-23 | Branche `Rayann` | Rayann Sagnon
+
+### Dictionary, favorites, challenges, assets plus legers
+
+**Contexte :** Transformer Learn en Dictionary browse-first, ajouter les favoris et les defis quotidiens, accelérer le chargement Alphabet / Numbers.
+
+**Modifications :**
+- Onglet Learn renomme Dictionary: recherche, onglets All signs / Favorites
+- 8 categories placeholder (Emotions, Animals, Food, Body parts, Work, Internet, School, Sports)
+- Favoris locaux (`favorite_lesson_ids`) avec coeur sur les cartes
+- Mode Challenges dans Practice (objectifs journaliers + XP)
+- Cards Practice alignees (ombres, Challenges en bandeau horizontal)
+- PNG Alphabet / Numbers compresses (~2.1 Mo -> ~0.15 Mo)
+- Images Alphabet / Numbers separees du chemin critique (`aslLetterImages` / `aslNumberImages`)
+- Search Dictionary: categories + glosses; search categorie: filtre fiable
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `fb6ebbe` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
