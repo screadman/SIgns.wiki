@@ -517,4 +517,4 @@ asl-app/
 **Verification :**
 - Changements locaux prets a pousser
 
-**Statut :** Commit a pousser sur `origin/Rayann` puis `origin/main`.
+**Statut :** Commit `dbef9f1` pousse sur `origin/Rayann` et `origin/main`.
