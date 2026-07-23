@@ -455,3 +455,66 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `76c2d16` pousse sur `origin/Rayann` et `origin/main`.
+
+---
+
+## 2026-07-23 | Branche `Rayann` | Rayann Sagnon
+
+### Theme Conversation + split Learn / Practice
+
+**Contexte :** Premier pack vocabulaire thematique (10 signes) et separation claire Learn (decouvrir) vs Practice (quiz).
+
+**Modifications :**
+- Ajout de `constants/conversation.ts` (Hello, Goodbye, Thank you, Please, Yes, No, Sorry, How are you?, Fine, Nice to meet you)
+- Module Conversation dans Learn, verrouille jusqu a la fin de l alphabet
+- Onglet Practice reactif avec entrees par module
+- Nav a 4 onglets via `constants/navigation.ts`
+- Lecons Conversation : description + tip, placeholder video, bouton "Got it, continue" tant que le media n est pas pret
+- Docs : `assets/asl/SOURCES.md`, wiki `Contenu-ASL.md`
+
+**Prochaine etape media :**
+- Telecharger Hello (Commons) et filmer les 8-9 autres signes dans `assets/asl/conversation/`
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+---
+
+## 2026-07-23 | Branche `Rayann` | Rayann Sagnon
+
+### Acces libre + pratique optionnelle + WH Questions
+
+**Contexte :** Parcours browse-first (liste + banniere practice), sans forcer le quiz apres chaque signe.
+
+**Modifications :**
+- Plus de verrou module / lecon pour Alphabet, Conversation, WH Questions, Numbers
+- Pack Conversation aligne sur phrases type Hello, Good morning, Thank you, Please, Yes, No, etc.
+- Nouveau module WH Questions (What, Where, When, Who, Why, How, phrases)
+- Banniere optionnelle "Ready, set, go" en haut de chaque module (icone flash, plus de dumbbell)
+- Ecran lecon : navigation prev/next, Practice optionnel (flash), bouton Got it
+- Onglet Practice : icone `flash` a la place de `fitness`
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+---
+
+## 2026-07-23 | Branche `Rayann` | Rayann Sagnon
+
+### Media illustrations only + hub Practice par modes
+
+**Contexte :** Retirer videos et illustrations generees incorrectes. Structurer Practice en categories. Ameliorer le feedback lecon.
+
+**Modifications :**
+- Suppression des assets video Conversation / WH et de `aslVideos.ts` / `expo-av`
+- Conversation et WH: placeholders "Illustration coming soon" (Alphabet / Numbers gardent les PNG Wikimedia)
+- Hub Practice: Quiz, Flashcards, Sign matching, Alphabet matching (`constants/practice.ts`, `practice-mode/[mode]`)
+- Quiz: choix de collection quand le media est pret; autres modes en coming soon
+- Icone onglet Practice: `extension-puzzle`
+- Bouton Got it: animation + passage au signe suivant
+- Panneau bas lecon compacte; retour module plus robuste
+
+**Verification :**
+- Changements locaux prets a pousser
+
+**Statut :** Commit a pousser sur `origin/Rayann` puis `origin/main`.
