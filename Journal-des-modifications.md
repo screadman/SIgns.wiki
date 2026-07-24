@@ -542,9 +542,8 @@ asl-app/
 
 **Statut :** Commit `fb6ebbe` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
 
-# Journal des modifications
+Dernière mise à jour 2026-07-24
 
-Dernière mise à jour 2026-07-24 — résumé simplifié des modifications récentes
 
 ## 2026-07-24 — Learn / Dictionary — correction ModuleCard
 - Problème : les catégories du Dictionary s'affichaient comme du texte brut (pas de cartes).
