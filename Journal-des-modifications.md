@@ -541,3 +541,39 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `fb6ebbe` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+# Journal des modifications
+
+Dernière mise à jour 2026-07-24 — résumé simplifié des modifications récentes
+
+## 2026-07-24 — Learn / Dictionary — correction ModuleCard
+- Problème : les catégories du Dictionary s'affichaient comme du texte brut (pas de cartes).
+- Cause isolée : comportement différent du style callback de `Pressable` (style={({ pressed }) => [...]}) dans l'environnement SIgns. Remplacement par un tableau de styles direct (`style={[...]}`) a rétabli l'affichage attendu.
+- Impact : cartes de modules rendues correctement (dimensions, couleur, état verrouillé/déverrouillé). Feedback de pression à réimplémenter (ripple Android ou animation) si désiré.
+- À suivre : investiguer la cause racine (version React Native / Expo / New Architecture / NativeWind / Metro).
+
+## 2026-07-22 — Écran Home (branche Steven)
+- Home construit avec vraies données de progression (streak, XP, next lesson, daily challenge, level progress).
+- Section "Keep exploring" : aperçu des modules via `ModuleCard` (limité à 4 pour le moment).
+- Statut : syntaxe TypeScript validée, tests sur appareil en attente à cause du bug Android sur Dictionary.
+
+## 2026-07-22 — Écran Profile (branche Steven)
+- Profile construit avec avatar, niveau, barre de progression, 3 cartes statistiques (streak, XP, leçons complétées) et grille de badges.
+- Toggle notifications UI présent mais sans logique persistée (placeholder).
+- Statut : syntaxe validée, tests sur appareil en attente.
+
+## Écarts importants constatés
+- Expansion de scope : 12 modules disponibles (au lieu de 2 prévus pour le MVP).
+- Verrouillage retiré : `isModuleLocked()` renvoie toujours false (modules ouverts en navigation libre).
+- Réorganisation UI : onglet "Learn" renommé "Dictionary", nouvel onglet "Practice", nouvelle barre de navigation (PillTabBar).
+- Nouvelles fonctions : favoris et défis quotidiens ajoutés (non documentés dans le plan initial).
+
+## Bug Android non résolu
+- Symptôme : modifications sur `learn.tsx` ne se reflètent pas sur l'appareil Android ; la grille affiche du texte plutôt que les cartes.
+- Tentatives : nettoyage cache Metro/Expo, réinstallation Expo Go, vérification process, bundle Metro valide — problème persistant.
+- Action recommandée : diagnostic en équipe avec appareils physiques pour reproduire et tracer le problème.
+
+---
+
+Processus : pour ajouter une nouvelle entrée, ouvrir une PR/modification sur cette page avec une entrée courte (date — auteur — résumé), et inclure une section "À suivre" si des actions sont nécessaires.
+
