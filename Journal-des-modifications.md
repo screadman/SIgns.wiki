@@ -650,3 +650,24 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 **Effet secondaire assumé :** l'effet visuel d'assombrissement au clic (`pressed && styles.pressed`, `opacity.pressed`) a été retiré partout où ce pattern existait. À réintroduire plus tard via `onPressIn`/`onPressOut` + `useState` si l'équipe veut le feedback visuel au clic, sans revenir à la syntaxe `({ pressed }) =>`.
 
 **Point non résolu :** ce pattern est la syntaxe officiellement documentée et recommandée par React Native pour `Pressable`, utilisée dans quasiment tout le projet sans problème habituellement ailleurs dans l'écosystème RN. La cause exacte du dysfonctionnement sur cet environnement Android précis (version de Hermes ? version de React Native ? interaction avec `react-native-reanimated`/`react-native-worklets` après l'upgrade SDK 57 ?) reste non identifiée — seul le symptôme est corrigé, pas la cause racine. Si le bug réapparaît après une future mise à jour de dépendances, cette piste vaut la peine d'être réexaminée en profondeur plutôt que re-patchée à l'aveugle.
+## 2026-07-22 | Branche `Steven` | Steven Atchall
+
+### Images ajoutées pour le module WH Questions
+
+**Contexte :** Le module "Questions" (`wh-questions`) existait déjà dans `constants/whQuestions.ts` avec 8 signes (what, where, when, who, why, how, whats-your-name, how-are-you), mais aucun n'avait jamais eu d'image — `mediaStatus: 'needs-recording'` sur toute la liste depuis sa création. De plus, le mécanisme de câblage lui-même était incomplet : `VocabSign` (le type utilisé par Questions et Conversation) n'avait même pas de champ pour recevoir une image, contrairement à `AslGlyph` (utilisé par Alphabet/Numbers).
+
+**Modifications :**
+- Création de `constants/whQuestionImages.ts` : dictionnaire `id → require(image)`, même pattern que `LETTER_IMAGES`/`NUMBER_IMAGES` (fichier séparé des données, pas de champ `image` sur les objets `VocabSign` eux-mêmes)
+- Mise à jour de `lib/signImages.ts` (`isImageModule`, `peekSignImage`) pour reconnaître `'wh-questions'` comme un module illustré, au même titre qu'`alphabet`/`numbers`
+- `mediaStatus` des 8 entrées passé à `'ready'` dans `constants/whQuestions.ts`
+- Ajout des 8 fichiers images dans `assets/asl/questions/` : `what.png`, `where.png`, `when.png`, `who.png`, `why.png`, `how.png`, `whats-your-name.png`, `how-are-you.png`
+
+**Écart corrigé au passage :** un souci de nommage sur `how-are-you.png` a causé un échec de build (`Unable to resolve`) — le fichier local ne correspondait pas exactement au nom attendu dans `whQuestionImages.ts`. Résolu par Steven en renommant le fichier local pour matcher.
+
+**Verification :**
+- Syntaxe/typage validés (compilation TypeScript isolée) — aucune erreur
+- Build Android réussi après correction du nom de fichier
+
+**Statut :** À committer et pousser sur `origin/Steven`.
+
+**Note pour Rayann :** `constants/conversation.ts` (le module Conversation) a exactement le même problème que Questions avait — `mediaStatus: 'needs-recording'` partout, zéro image. Le même pattern (`constants/conversationImages.ts` + entrée dans `lib/signImages.ts`) peut être répliqué directement si/quand des illustrations sont prêtes pour ce module aussi.
