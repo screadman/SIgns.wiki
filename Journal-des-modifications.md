@@ -542,6 +542,136 @@ asl-app/
 
 **Statut :** Commit `fb6ebbe` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
 
+Dernière mise à jour 2026-07-24
+
+
+## 2026-07-24 — Learn / Dictionary — correction ModuleCard
+- Problème : les catégories du Dictionary s'affichaient comme du texte brut (pas de cartes).
+- Cause isolée : comportement différent du style callback de `Pressable` (style={({ pressed }) => [...]}) dans l'environnement SIgns. Remplacement par un tableau de styles direct (`style={[...]}`) a rétabli l'affichage attendu.
+- Impact : cartes de modules rendues correctement (dimensions, couleur, état verrouillé/déverrouillé). Feedback de pression à réimplémenter (ripple Android ou animation) si désiré.
+- À suivre : investiguer la cause racine (version React Native / Expo / New Architecture / NativeWind / Metro).
+
+## 2026-07-22 — Écran Home (branche Steven)
+- Home construit avec vraies données de progression (streak, XP, next lesson, daily challenge, level progress).
+- Section "Keep exploring" : aperçu des modules via `ModuleCard` (limité à 4 pour le moment).
+- Statut : syntaxe TypeScript validée, tests sur appareil en attente à cause du bug Android sur Dictionary.
+
+## 2026-07-22 — Écran Profile (branche Steven)
+- Profile construit avec avatar, niveau, barre de progression, 3 cartes statistiques (streak, XP, leçons complétées) et grille de badges.
+- Toggle notifications UI présent mais sans logique persistée (placeholder).
+- Statut : syntaxe validée, tests sur appareil en attente.
+
+## Écarts importants constatés
+- Expansion de scope : 12 modules disponibles (au lieu de 2 prévus pour le MVP).
+- Verrouillage retiré : `isModuleLocked()` renvoie toujours false (modules ouverts en navigation libre).
+- Réorganisation UI : onglet "Learn" renommé "Dictionary", nouvel onglet "Practice", nouvelle barre de navigation (PillTabBar).
+- Nouvelles fonctions : favoris et défis quotidiens ajoutés (non documentés dans le plan initial).
+
+## Bug Android non résolu
+- Symptôme : modifications sur `learn.tsx` ne se reflètent pas sur l'appareil Android ; la grille affiche du texte plutôt que les cartes.
+- Tentatives : nettoyage cache Metro/Expo, réinstallation Expo Go, vérification process, bundle Metro valide — problème persistant.
+- Action recommandée : diagnostic en équipe avec appareils physiques pour reproduire et tracer le problème.
+
+---
+
+Processus : pour ajouter une nouvelle entrée, ouvrir une PR/modification sur cette page avec une entrée courte (date — auteur — résumé), et inclure une section "À suivre" si des actions sont nécessaires.
+## 2026-07-22 | Branche `Steven` | Steven Atchall
+
+### Écran Home construit avec les vraies données de progression
+
+**Contexte :** Semaine 6 du plan de développement. `home.tsx` était un placeholder vide (`<View className="flex-1 bg-surface" />`) depuis l'initialisation du projet. Construit en s'appuyant sur les fonctions déjà présentes dans `lib/storage.ts` et `lib/levels.ts` plutôt que sur des données inventées, suite à l'ajout par Rayann de `calculateStreak()`, `getTotalXP()`, `getNextLesson()`, `getDailyChallengeProgress()` et `lib/levels.ts` (`getLevel()`).
+
+**Modifications :**
+- Header : streak réel via `calculateStreak()`, XP réel via `getTotalXP()`
+- Message motivationnel dynamique selon la valeur du streak
+- Carte "Continue Learning" alimentée par `getNextLesson()` — navigue directement vers `lesson/[id]` ; bascule vers un message de complétion si `getNextLesson()` retourne `null` (aucune leçon restante)
+- Carte objectif du jour basée sur `getDailyChallengeProgress()` (nombre de quiz complétés aujourd'hui vs objectif de 2)
+- Carte de progression de niveau via `getLevel(xp)` (barre + XP restant avant le niveau suivant)
+- Section "Keep exploring" : aperçu des 4 premiers modules de `LEARNING_MODULES` avec le composant `ModuleCard` existant, complétion par module calculée depuis `getCompletedLessons()`
+
+**Note ouverte :** section "Keep exploring" limitée à 4 modules sur les 12 désormais disponibles (voir écart ci-dessous sur l'expansion du scope) — à valider si c'est le bon nombre ou si Home doit renvoyer vers Dictionary plutôt que dupliquer un aperçu.
+
+**Vérification :**
+- Syntaxe/typage validés (compilation TypeScript isolée) — aucune erreur
+- **Pas encore validé sur appareil réel** : session bloquée sur un bug d'affichage Android non résolu sur l'écran Dictionary (voir écart ci-dessous), donc Home et Profile n'ont pas pu être testés visuellement sur le téléphone
+
+**Statut :** En attente de test sur appareil, puis commit et push sur `origin/Steven`.
+
+---
+
+## 2026-07-22 | Branche `Steven` | Steven Atchall
+
+### Écran Profile construit avec les vrais badges et statistiques
+
+**Contexte :** Semaine 7 du plan de développement. `profile.tsx` était également un placeholder vide identique à `home.tsx`.
+
+**Modifications :**
+- Avatar, niveau et barre de progression via `getLevel(xp)`
+- 3 cartes stats (streak, XP total, leçons complétées) depuis `calculateStreak()`, `getTotalXP()`, `getCompletedLessons().length`
+- Grille des 6 badges de `constants/badges.ts`, état débloqué/verrouillé croisé avec `getUnlockedBadges()`
+- Toggle notifications ajouté en UI seulement
+
+**Note ouverte :** aucune logique de notifications n'existe dans le code (pas de permission système, pas de clé AsyncStorage, pas de push setup). Le toggle est un placeholder visuel non persisté — à construire réellement avant la Semaine 8, ou à retirer de l'écran si hors scope.
+
+**Vérification :** identique à Home — syntaxe validée, pas encore testé sur appareil pour la même raison.
+
+**Statut :** En attente de test sur appareil, puis commit et push sur `origin/Steven`.
+
+---
+
+## Écart identifié : expansion majeure du scope pendant la session
+
+Le repo a considérablement évolué entre le début et la fin de cette session de travail, bien au-delà de ce que documentait le plan de projet original :
+
+- **12 modules d'apprentissage** désormais définis dans `constants/learning.ts` (Alphabet, Numbers, Conversation, WH-Questions, Emotions, Animals, Food, Body Parts, Work, Internet, School, Sports) — le plan original n'en prévoyait que 2 (Alphabet, Numbers) pour le MVP
+- **Verrouillage des modules retiré** : `isModuleLocked()` retourne désormais toujours `false` ("All dictionary modules stay open for free browsing") — contredit la règle du doc de projet ("Chiffres déverrouillé uniquement après avoir complété l'alphabet")
+- **Onglet "Learn" renommé "Dictionary"**, nouvel onglet **"Practice"** ajouté (4 onglets au lieu de 3), nouvelle barre de navigation custom (`PillTabBar`)
+- **Nouveau système de favoris** (`toggleFavoriteLesson`, `getFavoriteLessons`) et de défis quotidiens (`getDailyChallengeProgress`) non documentés dans le plan original
+
+**À faire :** le document de projet principal a besoin d'une révision complète pour refléter cette nouvelle direction produit (dictionnaire libre plutôt que progression linéaire verrouillée) — pas juste le wiki.
+
+## Écart identifié : bug d'affichage Android — pattern `style={({ pressed }) => ...}` confirmé et corrigé partout
+
+Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Practice) affichaient du contenu sans style (texte brut, pas de carte/couleur/icône) sur Android, alors que le rendu web (`localhost:8081`) était toujours correct.
+
+**Confirmé sur 2 cas indépendants, avec un serveur Metro fraîchement démarré (pas de processus zombie) :** remplacer `style={({ pressed }) => [...]}` par un tableau statique `style={[...]}` (sans accès à l'état `pressed`) règle le problème sur `PrimaryButton.tsx` et sur `app/module/[id].tsx` (grille de signes, bouton retour, carte practice).
+
+**Correctif généralisé à tout le projet** — tous les fichiers utilisant ce pattern ont été corrigés :
+- `components/ui/PrimaryButton.tsx`
+- `components/ui/ModuleCard.tsx`
+- `app/module/[id].tsx`
+- `app/lesson/[id].tsx`
+- `app/quiz/[lessonId].tsx`
+- `app/quiz/results.tsx`
+- `app/practice-mode/[mode].tsx`
+- `app/(tabs)/learn.tsx`
+- `app/(tabs)/practice.tsx`
+
+**Effet secondaire assumé :** l'effet visuel d'assombrissement au clic (`pressed && styles.pressed`, `opacity.pressed`) a été retiré partout où ce pattern existait. À réintroduire plus tard via `onPressIn`/`onPressOut` + `useState` si l'équipe veut le feedback visuel au clic, sans revenir à la syntaxe `({ pressed }) =>`.
+
+**Point non résolu :** ce pattern est la syntaxe officiellement documentée et recommandée par React Native pour `Pressable`, utilisée dans quasiment tout le projet sans problème habituellement ailleurs dans l'écosystème RN. La cause exacte du dysfonctionnement sur cet environnement Android précis (version de Hermes ? version de React Native ? interaction avec `react-native-reanimated`/`react-native-worklets` après l'upgrade SDK 57 ?) reste non identifiée — seul le symptôme est corrigé, pas la cause racine. Si le bug réapparaît après une future mise à jour de dépendances, cette piste vaut la peine d'être réexaminée en profondeur plutôt que re-patchée à l'aveugle.
+## 2026-07-22 | Branche `Steven` | Steven Atchall
+
+### Images ajoutées pour le module WH Questions
+
+**Contexte :** Le module "Questions" (`wh-questions`) existait déjà dans `constants/whQuestions.ts` avec 8 signes (what, where, when, who, why, how, whats-your-name, how-are-you), mais aucun n'avait jamais eu d'image — `mediaStatus: 'needs-recording'` sur toute la liste depuis sa création. De plus, le mécanisme de câblage lui-même était incomplet : `VocabSign` (le type utilisé par Questions et Conversation) n'avait même pas de champ pour recevoir une image, contrairement à `AslGlyph` (utilisé par Alphabet/Numbers).
+
+**Modifications :**
+- Création de `constants/whQuestionImages.ts` : dictionnaire `id → require(image)`, même pattern que `LETTER_IMAGES`/`NUMBER_IMAGES` (fichier séparé des données, pas de champ `image` sur les objets `VocabSign` eux-mêmes)
+- Mise à jour de `lib/signImages.ts` (`isImageModule`, `peekSignImage`) pour reconnaître `'wh-questions'` comme un module illustré, au même titre qu'`alphabet`/`numbers`
+- `mediaStatus` des 8 entrées passé à `'ready'` dans `constants/whQuestions.ts`
+- Ajout des 8 fichiers images dans `assets/asl/questions/` : `what.png`, `where.png`, `when.png`, `who.png`, `why.png`, `how.png`, `whats-your-name.png`, `how-are-you.png`
+
+**Écart corrigé au passage :** un souci de nommage sur `how-are-you.png` a causé un échec de build (`Unable to resolve`) — le fichier local ne correspondait pas exactement au nom attendu dans `whQuestionImages.ts`. Résolu par Steven en renommant le fichier local pour matcher.
+
+**Verification :**
+- Syntaxe/typage validés (compilation TypeScript isolée) — aucune erreur
+- Build Android réussi après correction du nom de fichier
+
+**Statut :** À committer et pousser sur `origin/Steven`.
+
+**Note pour Rayann :** `constants/conversation.ts` (le module Conversation) a exactement le même problème que Questions avait — `mediaStatus: 'needs-recording'` partout, zéro image. Le même pattern (`constants/conversationImages.ts` + entrée dans `lib/signImages.ts`) peut être répliqué directement si/quand des illustrations sont prêtes pour ce module aussi.
+
 ---
 
 ## 2026-08-05 | Branche `Rayann` | Rayann Sagnon
