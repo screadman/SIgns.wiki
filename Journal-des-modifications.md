@@ -695,3 +695,16 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `98fdbd1` pousse sur `origin/Rayann`.
+
+---
+
+## 2026-08-05 | Branche `Rayann` | Rayann Sagnon
+
+### Avatars profil style personnages
+
+**Contexte :** Remplacer les avatars trop minimalistes (visages smiley) par des bustes personnages avec coiffure, vetements et accessoires.
+
+**Modifications :**
+- 10 PNG dans `asl-app/assets/avatars/` regeneres en style personnage (buste)
+
+**Statut :** Commit `0c1911c` pousse sur `origin/Rayann`.
