@@ -541,3 +541,27 @@ asl-app/
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `fb6ebbe` pousse sur `origin/Rayann`, puis fusion fast-forward vers `origin/main`.
+
+---
+
+## 2026-08-05 | Branche `Rayann` | Rayann Sagnon
+
+### Path islands, unites Alphabet, profil photo / avatars
+
+**Contexte :** Continuer le rituel Daily Quiz avec un parcours Home en iles, des sessions Alphabet par blocs, et une identite profil partagee avec Home.
+
+**Modifications :**
+- Nav a 3 onglets : Home / Practice / Profile (retrait de Dictionary / `learn.tsx`)
+- Home : parcours modules en iles (`LearningPath` / `PathNode`), avatar cliquable vers Profile, streak rouge, gems
+- Alphabet : 4 unites A-G, H-N, O-T, U-Z (`constants/alphabetUnits.ts`) + boss ; tap unite -> session mixte MCQ lettre/signe + matching (`app/quiz/unit/[unitId].tsx`)
+- Progression : une unite completee marque toutes ses lettres ; verrouillage dur entre unites ; Browse A-Z conserve
+- Profil : photo (expo-image-picker + copie locale), 10 avatars cartoon, edition du nom ; priorite photo -> avatar -> initiales
+- Identite partagee via `lib/profileIdentity.ts` / `ProfileAvatarView`
+- Practice : sous-titre simplifie, retrait de la ligne Favorites en haut
+- UI : glass frames / back button, backdrop, polish Daily / module / lecons
+- Dependances : `expo-image-picker`, `expo-file-system`
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** Commit `98fdbd1` pousse sur `origin/Rayann`.

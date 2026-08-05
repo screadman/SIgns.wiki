@@ -3,7 +3,7 @@
 ## Format
 
 Images PNG locales pour Alphabet et Numbers.
-Autres categories Dictionary: placeholders texte (pas d illustrations encore).
+Autres modules vocabulaire : placeholders texte tant que les illustrations ne sont pas pretes.
 
 ## Alphabet A-Z
 
@@ -15,6 +15,8 @@ Autres categories Dictionary: placeholders texte (pas d illustrations encore).
 | Catalogue | [Category:ASL letters](https://commons.wikimedia.org/wiki/Category:ASL_letters) |
 | Stockage | Local : `asl-app/assets/asl/letters/` |
 | Mapping | `asl-app/constants/aslLetters.ts` (`ASL_LETTERS`) |
+| Parcours | 4 unites : A-G, H-N, O-T, U-Z (`constants/alphabetUnits.ts`) puis boss |
+| Session | MCQ lettre/signe + matching (`app/quiz/unit/[unitId].tsx`) |
 
 ## Chiffres 0-9
 
@@ -39,25 +41,20 @@ What?, Where?, When?, Who?, Why?, How?, What's your name?, How are you?
 
 Mapping: `asl-app/constants/whQuestions.ts`
 
-## Autres categories Dictionary
+## Parcours d apprentissage
 
-Emotions, Animals, Food, Body parts, Work, Internet, School, Sports.
-Glosses placeholder dans `asl-app/constants/dictionaryCategories.ts`.
+Home affiche les modules en iles (Alphabet, Numbers, Conversation, WH, etc.).
+Dans Alphabet, le path montre les 4 unites + boss (plus une ile par lettre).
+Browse A-Z reste disponible dans le module pour consulter une lettre.
 
-## Acces libre
-
-Toutes les categories Dictionary sont ouvertes.
-Favoris: coeur sur les cartes de signes + onglet Favorites.
-La pratique est optionnelle (banniere module + modes Practice, dont Challenges).
-
-## Learn vs Practice
+## Practice
 
 | Zone | Role |
 |------|------|
-| Dictionary (onglet learn) | Parcourir / chercher / favoris |
-| Practice | Quiz, Flashcards, matching, Challenges |
+| Daily Quiz | Rituel quotidien, protege le streak |
+| Modes | Quiz, Flashcards, matching, Mirror, Challenges |
 
-Nav: Home / Dictionary / Practice / Profile (icone Practice: puzzle)
+Nav: Home / Practice / Profile
 
 ## Attribution
 

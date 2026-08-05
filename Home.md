@@ -1,6 +1,6 @@
 # SIgns Wiki
 
-Documentation interne du projet SIgns. Toute modification du code, de la configuration ou de l'architecture est consignée ici.
+Documentation interne du projet SIgns. Toute modification du code, de la configuration ou de l'architecture est consignee ici.
 
 ## Pages
 
@@ -20,12 +20,16 @@ Documentation interne du projet SIgns. Toute modification du code, de la configu
 
 | Composant | Technologie |
 |-----------|-------------|
-| Mobile | React Native + Expo (SDK 56) |
+| Mobile | React Native + Expo (SDK 57) |
 | Navigation | Expo Router |
-| Styles | NativeWind + Tailwind CSS |
+| Styles | Theme TypeScript + composants UI |
 | Icones | @expo/vector-icons |
 | Backend | Aucun pour cette version (auth / Supabase plus tard) |
 | Contenu ASL | Images PNG locales (Wikimedia, domaine public) |
+
+## Navigation app
+
+Home / Practice / Profile
 
 ## Dossier applicatif
 
