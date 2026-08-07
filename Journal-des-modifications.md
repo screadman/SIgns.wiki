@@ -744,3 +744,21 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 - `npx tsc --noEmit` : OK
 
 **Statut :** Commit `b4fe6b1` pousse sur `origin/Rayann` et `origin/main`.
+
+---
+
+## 2026-08-07 | Branche `test/sdk-54-expo-go` | Rayann Sagnon
+
+### Branche jetable Expo SDK 54 (Expo Go iPhone)
+
+**Contexte :** Expo Go sur l'App Store iPhone est en SDK 54 ; `main`/`Rayann` restent en SDK 57.
+
+**Actions :**
+- Branche `test/sdk-54-expo-go` depuis `b4fe6b1`
+- Downgrade `asl-app` vers Expo SDK 54 (RN 0.81 / React 19.1)
+- Retrait du plugin invalide `expo-status-bar` dans `app.json`
+- Fix TypeScript : `StyleSheet.absoluteFillObject` (PathNode / SignGlassFrame)
+
+**Important :** Ne pas merger cette branche dans `main` ou `Rayann`.
+
+**Statut :** Poussee sur `origin/test/sdk-54-expo-go` pour tests Expo Go.
