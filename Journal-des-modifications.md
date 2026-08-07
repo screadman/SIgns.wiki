@@ -723,3 +723,24 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 - Sync `Rayann` avec `main`
 
 **Statut :** `origin/main` et `origin/Rayann` a jour.
+
+---
+
+## 2026-08-07 | Branche `Rayann` | Rayann Sagnon
+
+### Boucle unites Numbers (+ scaffold Conversation)
+
+**Contexte :** Etendre la meme boucle pedagogique Alphabet (iles unites -> session MCQ + matching -> deverrouillage) a Numbers, puis preparer Conversation.
+
+**Modifications :**
+- Modele partage `constants/moduleUnits.ts` : `ALPHABET_UNITS`, `NUMBERS_UNITS` (0-4 / 5-9), `CONVERSATION_UNITS` (Greet / Courtesy / Basics)
+- `alphabetUnits.ts` reexporte les helpers Alphabet pour compatibilite
+- Path : `getLessonPathState` utilise des iles unites pour Alphabet et Numbers ; Conversation reste lecon-par-lecon tant qu'il y a moins de 4 medias quiz
+- Module screen : Browse verrouille par unite pour tout module a path unites
+- Session unitaire generique (`generateModuleUnitSession`, ecran `quiz/unit/[unitId]`) avec copy letter/number selon le module
+- Results / storage : moduleId dynamique (alphabet ou numbers)
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Statut :** En cours sur `Rayann` (push a faire).
