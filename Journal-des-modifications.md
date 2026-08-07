@@ -773,6 +773,31 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 
 ---
 
+## 2026-08-07 | Branche `Rayann` | Rayann Sagnon
+
+### Practice Mirror Phase 2 : MediaPipe Hands (dev build)
+
+**Contexte :** Brancher une vraie detection de main pour scorer Alphabet dans Practice Mirror. Impossible dans Expo Go iOS (pas de MediaPipe drop-in).
+
+**Modifications :**
+- Module Expo local `modules/signs-hand-landmarker` (iOS Swift + Android Kotlin, MediaPipe Tasks Vision 0.10.14, modele `hand_landmarker.task`)
+- `LiveHandCamera` : preview expo-camera + snapshots periodiques + `detectFromUri`
+- Mirror : mode `live` en development build quand le module natif est disponible ; Expo Go reste guided-only
+- Dependance `signs-hand-landmarker` (file:), scripts `eas:dev:ios` / `eas:dev:android` / `start:dev-client`
+
+**Comment tester :**
+1. Compte Expo / Apple pour device iOS
+2. `cd asl-app` puis `npm run eas:dev:ios` (ou android)
+3. Installer le build sur le telephone
+4. `npm run start:dev-client` et ouvrir Mirror sur une lecon Alphabet
+
+**Verification :**
+- `npx tsc --noEmit` : OK
+
+**Limite :** Expo Go = guide seul. Live match = development build uniquement.
+
+---
+
 ## 2026-08-07 | Branche `test/sdk-54-expo-go` | Rayann Sagnon
 
 ### Branche jetable Expo SDK 54 (Expo Go iPhone)
