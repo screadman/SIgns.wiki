@@ -743,4 +743,4 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 **Verification :**
 - `npx tsc --noEmit` : OK
 
-**Statut :** En cours sur `Rayann` (push a faire).
+**Statut :** Commit `b4fe6b1` pousse sur `origin/Rayann` et `origin/main`.
