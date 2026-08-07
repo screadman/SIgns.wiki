@@ -747,6 +747,32 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 
 ---
 
+## 2026-08-07 | Branche `Rayann` + `test/sdk-54-expo-go` | Rayann Sagnon
+
+### Practice Mirror : guide Face ID puis reconnaissance Alphabet
+
+**Contexte :** Le Mirror etait une camera + checklist manuelle ("No AI scoring"). Besoin d'un cadrage type Face ID, puis d'une vraie reconnaissance.
+
+**Phase 1 (Expo Go) :**
+- Mirror plein ecran + ovale / silhouette main (`HandGuideOverlay`)
+- Flux guide : Align hand -> Hold steady -> Compare to model -> I practiced
+- Model en PiP ; tip / handshape ; copy honnete (pas de faux scoring en Expo Go)
+- Sync sur `test/sdk-54-expo-go` pour tests iPhone
+
+**Phase 2 (development build, SDK 57 / Rayann) :**
+- `expo-dev-client`, `react-native-vision-camera`, `eas.json` (profil `development`)
+- Templates geometriques A-Z (`lib/aslHandMatch.ts`) + facade tracking (`lib/handTracking.ts`)
+- Pont MediaPipe Hands (`lib/mediapipeHands.ts`) pret a recevoir les 21 landmarks natifs
+- En Expo Go : mode guided-only ; live match actif dans un build EAS development
+
+**Commandes Phase 2 :**
+- `npm run eas:dev:ios` / `eas:dev:android` puis `npm run start:dev-client`
+- Brancher ensuite le frame processor MediaPipe Hands natif sur VisionCamera
+
+**Statut :** `907aac0` sur `origin/Rayann` ; sync test `5239cf3` sur `origin/test/sdk-54-expo-go`.
+
+---
+
 ## 2026-08-07 | Branche `test/sdk-54-expo-go` | Rayann Sagnon
 
 ### Branche jetable Expo SDK 54 (Expo Go iPhone)
