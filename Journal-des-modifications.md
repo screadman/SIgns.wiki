@@ -708,3 +708,18 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 - 10 PNG dans `asl-app/assets/avatars/` regeneres en style personnage (buste)
 
 **Statut :** Commit `0c1911c` pousse sur `origin/Rayann`.
+
+---
+
+## 2026-08-07 | Branche `main` | Rayann Sagnon
+
+### Merge Rayann -> main
+
+**Contexte :** Integrer tout le travail Rayann (path islands, unites Alphabet, profil/avatars, retrait Dictionary) sur la branche stable.
+
+**Actions :**
+- Merge `Rayann` dans `main` (conflits resolus, `learn.tsx` supprime)
+- Push `origin/main` (`ceac073`)
+- Sync `Rayann` avec `main`
+
+**Statut :** `origin/main` et `origin/Rayann` a jour.
