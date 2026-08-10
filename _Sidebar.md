@@ -8,6 +8,3 @@
 
 **Contenu**
 - [Contenu ASL](Contenu-ASL)
-
-**Cadrage**
-- [Resume projet avec Steven](Resume-projet-Steven)

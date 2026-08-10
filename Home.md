@@ -7,7 +7,6 @@ Documentation interne du projet SIgns. Toute modification du code, de la configu
 - [Workflow de developpement](Workflow-de-developpement)
 - [Journal des modifications](Journal-des-modifications)
 - [Contenu ASL](Contenu-ASL)
-- [Resume projet avec Steven](Resume-projet-Steven)
 
 ## Branches actives
 
