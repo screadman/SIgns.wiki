@@ -813,3 +813,27 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 **Important :** Ne pas merger cette branche dans `main` ou `Rayann`.
 
 **Statut :** Poussee sur `origin/test/sdk-54-expo-go` pour tests Expo Go.
+
+2026-07-22 | Branche Steven | Steven Atchall
+Contenu Gen Z pour les reminders, avec streak dynamique façon Duolingo
+
+Contexte : Rayann avait déjà construit tout le système de reminders (lib/reminders.ts, lib/onboardingStorage.ts : permissions, programmation hebdomadaire par jour, toggle dans Profile) mais avec un seul message générique et statique ("Time for today's signs" / "Open SIGNS and complete your Daily Quiz."). Objectif : un ton Gen Z, et un comportement plus proche de Duolingo (contenu qui réagit au streak réel plutôt qu'un texte figé).
+
+Modifications dans lib/reminders.ts :
+
+Deux pools de messages séparés : ZERO_STREAK_MESSAGES (5 messages, streak à 0 — incite à démarrer) et ACTIVE_STREAK_MESSAGES (17 messages, streak > 0 — incite à protéger le streak existant)
+Le vrai streak de l'utilisateur (calculateStreak() de lib/storage.ts) est injecté dans le texte via un placeholder {streak} (ex: "bestie your 7 day streak is calling 🔥")
+Sélection aléatoire (Math.random()) dans le pool approprié à chaque programmation, pas un message fixe par jour de la semaine
+
+Modification dans app/index.tsx :
+
+Appel silencieux (fire-and-forget) à syncPracticeReminders() à chaque lancement de l'app, en plus des déclencheurs existants (fin d'onboarding, toggle dans Profile). Sans ça, le streak injecté dans les messages resterait figé à sa valeur du jour où l'utilisateur a activé les reminders, et ne se mettrait jamais à jour.
+
+Limite structurelle assumée (pas un bug) : contrairement à Duolingo, il n'y a aucun backend ici — les notifications sont programmées localement à l'avance sur l'appareil. Le contenu (streak inclus) ne se rafraîchit qu'à l'ouverture de l'app, pas en temps réel. Si l'utilisateur n'ouvre pas l'app pendant plusieurs jours, le chiffre de streak affiché dans la prochaine notification programmée peut être légèrement obsolète jusqu'à la prochaine ouverture.
+
+Vérification :
+
+Syntaxe/typage validés (compilation TypeScript isolée) — aucune erreur
+Non testé en conditions réelles de notification programmée au moment de la rédaction (nécessite d'attendre l'heure programmée sur l'appareil physique pour confirmer visuellement)
+
+Statut : À tester sur appareil, puis committer et pousser sur origin/Steven.
