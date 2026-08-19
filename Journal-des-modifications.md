@@ -838,3 +838,58 @@ Syntaxe/typage validés (compilation TypeScript isolée) — aucune erreur
 Non testé en conditions réelles de notification programmée au moment de la rédaction (nécessite d'attendre l'heure programmée sur l'appareil physique pour confirmer visuellement)
 
 Statut : À tester sur appareil, puis committer et pousser sur origin/Steven.
+
+## 2026-07-23 | Branche `Steven` | Steven Atchall
+
+### Bug critique Expo Go/Android résolu : cause racine identifiée dans le code source d'expo-notifications
+
+**Contexte :** Après l'ajout du contenu Gen Z (voir entrée précédente), un simple `import * as Notifications from 'expo-notifications'` faisait planter l'app en cascade sur Android via Expo Go — pas juste un warning, un vrai crash qui effaçait le `default export` de `app/index.tsx`, cassant toute la navigation (`Cannot read property 'ErrorBoundary' of undefined`).
+
+**Diagnostic effectué en lisant le vrai code source du package** (téléchargé via `npm pack expo-notifications@57.0.8` pour inspection) :
+- Le point d'entrée principal du package (`expo-notifications/build/index.js`) réexporte automatiquement `DevicePushTokenAutoRegistration.fx.js`
+- Ce fichier appelle `addPushTokenListener()` au niveau racine du module, qui appelle `warnOfExpoGoPushUsage()`
+- Sur Android, cette fonction fait `throw new Error(...)` **de façon synchrone**, dès que le module est évalué — même sans jamais appeler la moindre fonction push nous-mêmes
+- C'est un comportement documenté d'Expo (push distant retiré d'Expo Go depuis le SDK 53), mais son déclenchement est plus agressif que prévu : il suffit d'importer le package, pas de l'utiliser
+
+**Fix appliqué :** remplacement de l'import du barrel principal par des **imports profonds** ciblant directement les fichiers internes nécessaires, aucun desquels ne touche au fichier fautif (vérifié un par un dans le code source) :
+```ts
+import { requestPermissionsAsync } from 'expo-notifications/build/NotificationPermissions';
+import { setNotificationHandler } from 'expo-notifications/build/NotificationsHandler';
+import { scheduleNotificationAsync } from 'expo-notifications/build/scheduleNotificationAsync';
+import { cancelScheduledNotificationAsync } from 'expo-notifications/build/cancelScheduledNotificationAsync';
+import { SchedulableTriggerInputTypes } from 'expo-notifications/build/Notifications.types';
+```
+
+**Risque assumé et documenté dans le code :** ces chemins sont des détails d'implémentation interne du package, pas une API publique. Une future mise à jour d'`expo-notifications` pourrait réorganiser ces fichiers et casser ces imports silencieusement. Si `npm update` fait échouer la compilation sur ces lignes précises, c'est la première piste à vérifier — pas un signe que le reste du code est cassé.
+
+**Fausses pistes explorées avant de trouver la vraie cause** (documentées pour éviter de les retenter) :
+- Chargement dynamique (`await import(...)`) avec déballage `.default` — ne réglait qu'un symptôme différent (la forme du module), pas la cause
+- `try/catch` autour de l'import dynamique — inefficace car l'erreur ne se déclenchait pas de façon synchrone dans le contexte attrapable, contrairement à ce qu'on pensait initialement
+- Détection d'environnement Expo Go pour désactiver toute la fonctionnalité — aurait fonctionné mais désactivait aussi les notifications locales, qui restent pourtant supportées par Expo Go selon la doc officielle
+
+---
+
+### Refactor : annulation sélective des notifications par ID, pas globale
+
+**Problème potentiel évité :** la première version utilisait `cancelAllScheduledNotificationsAsync()`, qui aurait supprimé **toutes** les notifications programmées de l'app entière à chaque resynchronisation — y compris celles d'une future fonctionnalité sans rapport avec les reminders de pratique.
+
+**Fix :** les IDs de notification retournés par `scheduleNotificationAsync()` sont maintenant sauvegardés dans AsyncStorage (`@signs/practice-reminder-notification-ids`). L'annulation (`cancelPracticeReminders()`) ne touche plus qu'aux notifications appartenant réellement à SIGNS, une par une via `cancelScheduledNotificationAsync(id)`.
+
+**Autres améliorations dans la même passe :**
+- `exportLocalProgress()`/`resetLocalProgress()` utilisent `AsyncStorage.getAllKeys()` dynamiquement plutôt qu'une liste de clés codée en dur — évite qu'une nouvelle clé de stockage ajoutée ailleurs dans l'app soit oubliée dans l'export/reset
+- `toExpoWeekday()` retourne `null` plutôt que de `throw` sur une valeur de jour invalide — un jour corrompu dans les données ne fait plus planter la synchronisation entière, juste sauter ce jour-là
+- Nouvelle fonction `syncPracticeRemindersAfterQuiz()` — alias explicite pensé pour être appelé juste après `saveQuizResult()`, pour que le streak injecté dans les prochaines notifications reflète la progression immédiate plutôt que d'attendre le prochain lancement de l'app. **Pas encore câblée nulle part** — à faire si on veut vraiment ce comportement.
+
+---
+
+### Reminders activés par défaut
+
+**Modifications :**
+- `app/onboarding-setup.tsx` : l'étape "notifications" de l'onboarding affiche désormais "Yes" présélectionné (`useState<boolean | null>(true)` au lieu de `null`) — l'utilisateur garde la possibilité de choisir "No"
+- `lib/onboardingStorage.ts` : le repli par défaut dans `getReminderSettings()` passe de `profile?.notificationsOptIn ?? false` à `?? true`, pour couvrir le cas où l'onboarding est sauté entièrement via `completeOnboardingWithoutProfile()`
+
+**Verification (l'ensemble de la session) :**
+- Syntaxe/typage validés (compilation TypeScript isolée) sur tous les fichiers touchés — aucune erreur
+- Testé sur appareil Android réel via Expo Go : plus de crash, notifications locales fonctionnelles
+
+**Statut :** À committer et pousser sur `origin/Steven`.
