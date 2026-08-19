@@ -814,7 +814,8 @@ Symptôme : des écrans entiers (Dictionary, Alphabet/module, Quiz, Lesson, Prac
 
 **Statut :** Poussee sur `origin/test/sdk-54-expo-go` pour tests Expo Go.
 
-2026-07-22 | Branche Steven | Steven Atchall
+---
+## 2026-07-22 | Branche Steven | Steven Atchall
 Contenu Gen Z pour les reminders, avec streak dynamique façon Duolingo
 
 Contexte : Rayann avait déjà construit tout le système de reminders (lib/reminders.ts, lib/onboardingStorage.ts : permissions, programmation hebdomadaire par jour, toggle dans Profile) mais avec un seul message générique et statique ("Time for today's signs" / "Open SIGNS and complete your Daily Quiz."). Objectif : un ton Gen Z, et un comportement plus proche de Duolingo (contenu qui réagit au streak réel plutôt qu'un texte figé).
